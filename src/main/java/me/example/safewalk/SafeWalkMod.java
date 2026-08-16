@@ -30,7 +30,7 @@ public class SafeWalkMod implements ClientModInitializer {
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
 
-            while (toggleKey.wasPressed()) {
+            if (toggleKey.wasPressed()) {
                 enabled = !enabled;
 
                 if (client.player != null) {
@@ -62,10 +62,14 @@ public class SafeWalkMod implements ClientModInitializer {
                     futureZ
             );
 
-            if (client.world != null &&
-                    client.world.getBlockState(belowPos).isAir()) {
-
-                player.setVelocity(0, player.getVelocity().y, 0);
+            if (client.world != null) {
+                int chunkX = belowPos.getX() >> 4;
+                int chunkZ = belowPos.getZ() >> 4;
+                
+                if (client.world.isChunkLoaded(chunkX, chunkZ) &&
+                        client.world.getBlockState(belowPos).isAir()) {
+                    player.setVelocity(0, player.getVelocity().y, 0);
+                }
             }
         });
     }
