@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "safewalk",
+  "version": "1.0",
+  "name": "SafeWalk",
+  "description": "Simple SafeWalk mod for Fabric 1.21.1",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "me.example.safewalk.SafeWalkMod"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "minecraft": "1.21.1",
+    "fabric-api": "*"
+  }
+}
